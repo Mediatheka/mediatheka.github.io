@@ -22,6 +22,7 @@ await mkdir(output + '/images', { recursive: true });
 for (const file of [
 	'index.html',
 	'gallery.js',
+	'counts.js',
 	'style.css',
 	'favicon.svg',
 	'CNAME',

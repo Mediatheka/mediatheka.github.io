@@ -12,6 +12,7 @@
 	<link rel="icon" href="favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="style.css">
 	<script defer src="gallery.js"></script>
+	<script async src="counts.js" referrerpolicy="no-referrer"></script>
 </head>
 <body>
 	<header>
@@ -155,6 +156,11 @@
 			<p>The scan looks for <code>&lt;channel_id&gt;/&lt;video_id&gt;.mp4</code> and nearby WebVTT subtitles. It reads embedded metadata first and may contact YouTube for missing details. Files it can’t index stay on disk.</p>
 		</section>
 	</main>
+	<details>
+		<summary>Website privacy</summary>
+		<p>We count page views and clicks on links to the Mediatheka organization and project on GitHub, the installation guide and the Jellyfin plugin. Each count includes a broad device category and a referral category (GitHub, Google, DuckDuckGo, direct or other). We delete aggregate counts older than 90 days in a daily cleanup.</p>
+		<p>Our analytics service at ffmetric.uber.space receives your IP address to handle the request and does not store it. Analytics uses no cookies, browser storage or visitor IDs. We skip counting when your browser signals Do Not Track or Global Privacy Control.</p>
+	</details>
 	<footer><a href="https://github.com/Mediatheka/Mediatheka">Mediatheka on GitHub ↗</a><a href="https://github.com/Mediatheka/Mediatheka#licence-and-attribution">Licence and credits</a></footer>
 </body>
 </html>

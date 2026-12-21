@@ -7,3 +7,4 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 npm run --prefix "$app/frontend" build:deploy -- --outDir "$build"
 node tools/capture.mjs "$app" "$build"
+node tools/counts.mjs
