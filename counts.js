@@ -8,6 +8,17 @@
 	const mobile = navigator.userAgentData?.mobile;
 	const platform = mobile === undefined ? 'other' : mobile ? 'mobile' : 'desktop';
 
+	function screenBand() {
+		const width = window.screen?.width;
+		if (!Number.isFinite(width) || width <= 0) return 'unknown';
+		if (width < 480) return 'under-480';
+		if (width < 768) return '480-767';
+		if (width < 1024) return '768-1023';
+		if (width < 1440) return '1024-1439';
+		if (width < 1920) return '1440-1919';
+		return '1920-plus';
+	}
+
 	function count(event) {
 		fetch('https://ffmetric.uber.space/v1/count', {
 			method: 'POST',
@@ -26,7 +37,7 @@
 		['https://github.com/Mediatheka/Mediatheka#install', 'install'],
 		['https://github.com/Mediatheka/jellyfin-plugin-mediatheka#install', 'plugin'],
 	]);
-	count({ path: '/' });
+	count({ path: '/', width: screenBand() });
 	document.addEventListener('click', event => {
 		const action = actions.get(event.target.closest('a')?.href);
 		if (action) count({ action });

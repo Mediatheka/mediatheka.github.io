@@ -52,7 +52,7 @@ try {
 	await page.getByRole('link', { name: 'TubeArchivist', exact: true }).click();
 	await page.locator('.hero a.primary').click();
 	assert.deepEqual(requests.map(request => request.postDataJSON()), [
-		{ path: '/' }, { action: 'github' }, { action: 'install' }, { action: 'plugin' },
+		{ path: '/', width: '1024-1439' }, { action: 'github' }, { action: 'install' }, { action: 'plugin' },
 		{ action: 'github' }, { action: 'install' },
 	].map(event => ({ site: 'mediatheka', referrer: 'github.com', platform: 'desktop', ...event })));
 	for (const request of requests) {
@@ -72,7 +72,7 @@ try {
 	]) {
 		const visitResult = await visit(origin, { referer, signals: { userAgentData: null } });
 		assert.deepEqual(visitResult.requests.map(request => request.postDataJSON()), [
-			{ site: 'mediatheka', path: '/', platform: 'other', referrer },
+			{ site: 'mediatheka', path: '/', width: '1024-1439', platform: 'other', referrer },
 		]);
 		await visitResult.page.close();
 	}
@@ -93,7 +93,7 @@ try {
 		signals: { userAgentData: { mobile: true } },
 	});
 	assert.deepEqual(blocked.requests.map(request => request.postDataJSON()), [
-		{ site: 'mediatheka', path: '/', platform: 'mobile', referrer: 'other' },
+		{ site: 'mediatheka', path: '/', width: '1024-1439', platform: 'mobile', referrer: 'other' },
 	]);
 	await blocked.page.getByRole('button', { name: 'Video player' }).click();
 	assert.equal(await blocked.page.locator('#shot').getAttribute('alt'), 'Video player paused on a wildflower with playback controls visible');
